@@ -1,0 +1,294 @@
+/* 
+   ANIMAÇÕES EXTRAS - Dark Mode Futurista
+   Arquivo complementar para efeitos avançados
+*/
+
+/* Efeito de partículas flutuantes no background */
+@keyframes particle-float {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px);
+        opacity: 0.3;
+    }
+    25% {
+        transform: translateY(-20px) translateX(10px);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-40px) translateX(-10px);
+        opacity: 0.3;
+    }
+    75% {
+        transform: translateY(-20px) translateX(15px);
+        opacity: 0.5;
+    }
+}
+
+/* Efeito de digitação */
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+/* Efeito de cursor piscante */
+@keyframes blink-cursor {
+    0%, 49% {
+        border-right-color: var(--accent-primary);
+    }
+    50%, 100% {
+        border-right-color: transparent;
+    }
+}
+
+/* Efeito de entrada com rotação */
+@keyframes rotateInUp {
+    from {
+        transform: perspective(400px) rotateX(90deg) translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: perspective(400px) rotateX(0deg) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Efeito de saída com rotação */
+@keyframes rotateOutDown {
+    from {
+        transform: perspective(400px) rotateX(0deg) translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: perspective(400px) rotateX(90deg) translateY(30px);
+        opacity: 0;
+    }
+}
+
+/* Efeito de vibração */
+@keyframes vibrate {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-2px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(2px);
+    }
+}
+
+/* Efeito de zoom com entrada */
+@keyframes zoomInUp {
+    from {
+        opacity: 0;
+        transform: scale3d(0.3, 0.3, 0.3) translateY(30px);
+    }
+    50% {
+        opacity: 1;
+    }
+    to {
+        opacity: 1;
+        transform: scale3d(1, 1, 1) translateY(0);
+    }
+}
+
+/* Efeito de brilho pulsante */
+@keyframes pulse-glow {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+    }
+    50% {
+        opacity: 0.8;
+        box-shadow: 0 0 30px rgba(0, 217, 255, 0.6);
+    }
+}
+
+/* Efeito de arco-íris */
+@keyframes rainbow {
+    0% {
+        border-color: #ff006e;
+    }
+    25% {
+        border-color: #00d9ff;
+    }
+    50% {
+        border-color: #7c3aed;
+    }
+    75% {
+        border-color: #ff006e;
+    }
+    100% {
+        border-color: #00d9ff;
+    }
+}
+
+/* Efeito de fade com escala */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Efeito de slide com fade */
+@keyframes slideInFade {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Efeito de bounce */
+@keyframes bounce-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Efeito de flip */
+@keyframes flip {
+    from {
+        transform: perspective(400px) rotateY(0);
+    }
+    to {
+        transform: perspective(400px) rotateY(360deg);
+    }
+}
+
+/* Efeito de neon flicker */
+@keyframes neon-flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        text-shadow: 0 0 10px var(--accent-primary), 0 0 20px var(--accent-primary);
+    }
+    20%, 24%, 55% {
+        text-shadow: 0 0 5px var(--accent-primary);
+    }
+}
+
+/* Efeito de movimento infinito */
+@keyframes infinite-scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Aplicações de animações em elementos específicos */
+
+/* Cards com entrada suave */
+.card {
+    animation: fadeInUp 0.6s ease-out !important;
+}
+
+/* Badges com entrada lateral */
+.badge {
+    animation: slideInFade 0.5s ease-out !important;
+}
+
+/* Botões com efeito de entrada */
+.btn-primary {
+    animation: zoomInUp 0.5s ease-out !important;
+}
+
+/* Títulos com efeito neon */
+.card-title {
+    animation: fadeInUp 0.7s ease-out !important;
+}
+
+/* Links com efeito de entrada */
+.list-unstyled li a {
+    animation: slideInFade 0.5s ease-out !important;
+}
+
+/* Rodapé com entrada */
+footer {
+    animation: slideInFade 0.8s ease-out !important;
+}
+
+/* Efeito hover avançado para cards */
+.card:hover {
+    animation: pulse-glow 2s ease-in-out infinite !important;
+}
+
+/* Efeito de digitação para títulos */
+.typing {
+    overflow: hidden;
+    border-right: 3px solid var(--accent-primary);
+    white-space: nowrap;
+    animation: typing 3.5s steps(40, end), blink-cursor 0.75s step-end infinite;
+}
+
+/* Efeito de vibração em hover */
+.btn-primary:active {
+    animation: vibrate 0.3s;
+}
+
+/* Efeito de bounce para elementos interativos */
+.nav-link:hover {
+    animation: bounce-in 0.5s ease-out;
+}
+
+/* Efeito de flip para badges */
+.badge:hover {
+    animation: flip 0.6s ease-in-out;
+}
+
+/* Efeito de pulsação para elementos destacados */
+.page-item.active .page-link {
+    animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+/* Efeito de entrada para comentários */
+.comment-media {
+    animation: rotateInUp 0.6s ease-out;
+}
+
+/* Efeito de entrada para imagens */
+.news-details-img {
+    animation: zoomInUp 0.8s ease-out;
+}
+
+/* Efeito de entrada para elementos da navbar */
+.navbar-brand {
+    animation: slideInFade 0.5s ease-out;
+}
+
+/* Efeito de entrada para links de navegação */
+.nav-link {
+    animation: slideInFade 0.5s ease-out;
+}
+
+/* Efeito de entrada para headers */
+.card-header {
+    animation: fadeInScale 0.5s ease-out;
+}
+
+/* Efeito de entrada para footers */
+footer p {
+    animation: slideInFade 0.6s ease-out;
+}

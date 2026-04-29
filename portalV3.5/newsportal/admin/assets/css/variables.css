@@ -1,0 +1,11 @@
+/* Modern Admin Theme Variables */
+:root {
+    --admin-primary: #6366f1;
+    --admin-secondary: #4f46e5;
+    --admin-bg: #f9fafb;
+    --admin-card-bg: #ffffff;
+    --admin-text: #111827;
+    --admin-muted: #6b7280;
+    --admin-border: #e5e7eb;
+    --admin-sidebar: #1f2937;
+}

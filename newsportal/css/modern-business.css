@@ -1,0 +1,558 @@
+/* 
+   ╔═══════════════════════════════════════════════════════════════╗
+   ║  DARK MODE FUTURISTA - News Portal v2.0                      ║
+   ║  Tema: Cyberpunk Minimalista com Animações de Impacto         ║
+   ╚═══════════════════════════════════════════════════════════════╝
+*/
+
+:root {
+    /* Cores Base - Dark Futurista */
+    --bg-primary: #0a0e27;
+    --bg-secondary: #0f1535;
+    --bg-tertiary: #141b2f;
+    --bg-card: #1a2240;
+    
+    /* Cores de Destaque - Neon */
+    --accent-primary: #00d9ff;
+    --accent-secondary: #7c3aed;
+    --accent-tertiary: #ff006e;
+    
+    /* Cores Neutras */
+    --text-primary: #e0e7ff;
+    --text-secondary: #a5b4fc;
+    --text-muted: #6b7280;
+    --border-color: #2d3748;
+    
+    /* Efeitos */
+    --shadow-glow: 0 0 20px rgba(0, 217, 255, 0.3);
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --transition-smooth: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ANIMAÇÕES GLOBAIS
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(0, 217, 255, 0.6);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes floatUp {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes neonBorder {
+    0%, 100% {
+        border-color: var(--accent-primary);
+        box-shadow: 0 0 10px rgba(0, 217, 255, 0.3), inset 0 0 10px rgba(0, 217, 255, 0.1);
+    }
+    50% {
+        border-color: var(--accent-secondary);
+        box-shadow: 0 0 20px rgba(124, 58, 237, 0.5), inset 0 0 10px rgba(124, 58, 237, 0.2);
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ESTILOS GLOBAIS
+   ═══════════════════════════════════════════════════════════════ */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-primary) var(--bg-tertiary);
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: var(--bg-tertiary);
+}
+
+*::-webkit-scrollbar-thumb {
+    background: var(--accent-primary);
+    border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-secondary);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-primary) 100%);
+    background-attachment: fixed;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    color: var(--text-primary);
+    margin: 0;
+    padding-top: 80px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NAVBAR - GLASSMORPHISM AVANÇADO
+   ═══════════════════════════════════════════════════════════════ */
+
+.navbar {
+    background: rgba(10, 14, 39, 0.7) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+    padding: 0.75rem 0;
+    transition: var(--transition-fast);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.navbar:hover {
+    background: rgba(10, 14, 39, 0.9) !important;
+    border-bottom-color: rgba(0, 217, 255, 0.3);
+}
+
+.navbar-brand img {
+    height: 40px;
+    transition: var(--transition-smooth);
+    filter: drop-shadow(0 0 10px rgba(0, 217, 255, 0.3));
+}
+
+.navbar-brand img:hover {
+    filter: drop-shadow(0 0 20px rgba(0, 217, 255, 0.6));
+}
+
+.nav-link {
+    color: var(--text-secondary) !important;
+    font-weight: 600;
+    padding: 0.5rem 1.2rem !important;
+    margin: 0 0.3rem;
+    border-radius: 8px;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.nav-link:hover {
+    color: var(--accent-primary) !important;
+    background: rgba(0, 217, 255, 0.1);
+    box-shadow: inset 0 0 10px rgba(0, 217, 255, 0.2);
+}
+
+.nav-link:hover::before {
+    left: 100%;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CARDS - DESIGN FUTURISTA
+   ═══════════════════════════════════════════════════════════════ */
+
+.card {
+    border: 1px solid rgba(0, 217, 255, 0.2);
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--bg-card) 0%, rgba(20, 27, 47, 0.8) 100%);
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+    overflow: hidden;
+    margin-bottom: 2rem;
+    position: relative;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(0, 217, 255, 0.5);
+    box-shadow: 0 20px 40px rgba(0, 217, 255, 0.2), var(--shadow-glow);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card-img-top {
+    height: 280px;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+    filter: brightness(0.85) contrast(1.1);
+    position: relative;
+}
+
+.card-img-top::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(10, 14, 39, 0.4) 100%);
+    pointer-events: none;
+}
+
+.card:hover .card-img-top {
+    filter: brightness(1) contrast(1.2);
+    transform: scale(1.08);
+}
+
+.card-body {
+    padding: 1.8rem;
+}
+
+.card-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: var(--transition-smooth);
+}
+
+.card-title:hover {
+    text-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+}
+
+.card-text {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.card-footer {
+    background: rgba(0, 217, 255, 0.05);
+    border-top: 1px solid rgba(0, 217, 255, 0.1);
+    color: var(--text-muted);
+    padding: 1rem 1.8rem;
+    font-size: 0.85rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BADGES - NEON STYLE
+   ═══════════════════════════════════════════════════════════════ */
+
+.badge {
+    padding: 0.6em 1em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.7rem;
+    border-radius: 20px;
+    margin-right: 0.6rem;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+    border: 1px solid;
+    transition: var(--transition-smooth);
+    animation: slideInRight 0.5s ease-out;
+}
+
+.bg-secondary {
+    background: linear-gradient(135deg, rgba(0, 217, 255, 0.15) 0%, rgba(124, 58, 237, 0.15) 100%) !important;
+    border-color: var(--accent-primary) !important;
+    color: var(--accent-primary) !important;
+    box-shadow: inset 0 0 10px rgba(0, 217, 255, 0.1);
+}
+
+.bg-secondary:hover {
+    box-shadow: 0 0 15px var(--accent-primary), inset 0 0 10px rgba(0, 217, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BOTÕES - NEON GLOW
+   ═══════════════════════════════════════════════════════════════ */
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    border: 1px solid var(--accent-primary);
+    color: var(--bg-primary) !important;
+    padding: 0.7rem 2rem;
+    font-weight: 700;
+    border-radius: 10px;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: left 0.5s;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--accent-secondary) 0%, var(--accent-primary) 100%);
+    box-shadow: 0 0 20px var(--accent-primary), 0 0 40px rgba(0, 217, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-secondary {
+    background: rgba(107, 114, 128, 0.2) !important;
+    border: 1px solid var(--accent-primary) !important;
+    color: var(--accent-primary) !important;
+    transition: var(--transition-smooth);
+}
+
+.btn-secondary:hover {
+    background: rgba(0, 217, 255, 0.1) !important;
+    box-shadow: inset 0 0 10px rgba(0, 217, 255, 0.2);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SIDEBAR - WIDGETS
+   ═══════════════════════════════════════════════════════════════ */
+
+.card-header {
+    background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+    border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+    font-weight: 800;
+    font-size: 1.15rem;
+    padding: 1.5rem;
+    color: var(--accent-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition-smooth);
+}
+
+.card-header:hover {
+    border-bottom-color: var(--accent-primary);
+}
+
+.list-unstyled li {
+    margin-bottom: 0.8rem;
+    animation: slideInRight 0.5s ease-out;
+}
+
+.list-unstyled li a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    display: block;
+    padding: 0.5rem 0;
+    border-left: 2px solid transparent;
+    padding-left: 0.8rem;
+    position: relative;
+}
+
+.list-unstyled li a::before {
+    content: '▸';
+    position: absolute;
+    left: -8px;
+    color: var(--accent-primary);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.list-unstyled li a:hover {
+    color: var(--accent-primary);
+    border-left-color: var(--accent-primary);
+    padding-left: 1rem;
+}
+
+.list-unstyled li a:hover::before {
+    opacity: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PAGINAÇÃO - FUTURISTA
+   ═══════════════════════════════════════════════════════════════ */
+
+.pagination {
+    gap: 0.5rem;
+}
+
+.page-link {
+    border: 1px solid rgba(0, 217, 255, 0.2);
+    color: var(--text-secondary);
+    margin: 0 3px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+    background: rgba(0, 217, 255, 0.05);
+}
+
+.page-link:hover {
+    background: rgba(0, 217, 255, 0.15);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+}
+
+.page-item.active .page-link {
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    border-color: var(--accent-primary);
+    color: var(--bg-primary);
+    box-shadow: 0 0 20px var(--accent-primary);
+}
+
+.page-item.disabled .page-link {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RODAPÉ
+   ═══════════════════════════════════════════════════════════════ */
+
+footer {
+    background: linear-gradient(180deg, rgba(10, 14, 39, 0.8) 0%, rgba(15, 21, 53, 1) 100%);
+    border-top: 1px solid rgba(0, 217, 255, 0.1);
+    padding: 4rem 0 !important;
+    margin-top: 4rem;
+    animation: slideInRight 0.8s ease-out;
+}
+
+footer p {
+    color: var(--text-muted) !important;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+footer p:hover {
+    color: var(--accent-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DETALHES DA NOTÍCIA
+   ═══════════════════════════════════════════════════════════════ */
+
+.news-details-img {
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-card), 0 0 30px rgba(0, 217, 255, 0.2);
+    border: 1px solid rgba(0, 217, 255, 0.2);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.comment-media {
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: rgba(0, 217, 255, 0.05);
+    border: 1px solid rgba(0, 217, 255, 0.1);
+    margin-bottom: 1rem;
+    transition: var(--transition-smooth);
+}
+
+.comment-media:hover {
+    border-color: var(--accent-primary);
+    box-shadow: inset 0 0 10px rgba(0, 217, 255, 0.1);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVIDADE
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px;
+    }
+    
+    .card-img-top {
+        height: 200px;
+    }
+    
+    .card-title {
+        font-size: 1.3rem;
+    }
+    
+    .navbar {
+        padding: 0.5rem 0;
+    }
+    
+    .nav-link {
+        padding: 0.4rem 0.8rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-body {
+        padding: 1.2rem;
+    }
+    
+    .card-title {
+        font-size: 1.1rem;
+    }
+    
+    .badge {
+        font-size: 0.65rem;
+        padding: 0.4em 0.7em;
+    }
+}
